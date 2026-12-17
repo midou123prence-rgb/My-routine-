@@ -1,7 +1,6 @@
 {
   "name": "My Routine",
   "short_name": "My Routine",
-  "description": "Personal nutrition and routine tracker",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f7fb",
