@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a56">
+<meta name="description" content="My Routine — personal nutrition and routine tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Routine</title>
+<style>
+:root{--navy:#102a56;--blue:#1e4f91;--pale:#edf3fb;--ink:#17243a;--muted:#718096;--line:#e3eaf3;--white:#fff;--green:#18865b;--red:#bd4a4a}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#102a56,#1d4c87);color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800;letter-spacing:.2px}.tag{font-size:12px;opacity:.8;margin-top:3px}
+button, input, select{font:inherit}button{border:0;border-radius:12px;padding:11px 14px;cursor:pointer;font-weight:650}
+.lang{background:#ffffff20;color:white;border:1px solid #ffffff45}
+main{max-width:760px;margin:-12px auto 40px;padding:0 14px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 5px 18px #1c35500a}
+h2{font-size:17px;margin:0 0 13px}.sub{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--pale);border-radius:14px;padding:13px}.num{font-size:25px;font-weight:800;color:var(--navy)}.label{font-size:12px;color:#62748c}
+.progress{height:8px;background:#e3eaf3;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;background:#2b70bd;width:0%;border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:#52647b;margin:0 0 5px}
+input{width:100%;border:1px solid #dce5ef;border-radius:11px;padding:11px;background:#fff;color:var(--ink);min-width:0}
+.field{margin-bottom:11px}
+.primary{background:var(--navy);color:white}.secondary{background:var(--pale);color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.meal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal strong{display:block}.meal small{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.notice{background:#f0f7ff;border:1px solid #d8e8fa;padding:11px;border-radius:12px;color:#365675;font-size:12px;line-height:1.6}
+footer{text-align:center;color:#8995a5;font-size:11px;padding:18px}
+.hidden{display:none!important}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><div class="brand">My Routine</div><div class="tag" id="tagline">رفيقك اليومي للتغذية والتنظيم</div></div>
+  <button class="lang" id="langBtn">EN</button>
+ </div>
+</header>
+<main>
+ <section class="card">
+  <h2 id="todayTitle">ملخص اليوم</h2>
+  <div class="stats">
+   <div class="stat"><div class="num" id="calNow">0</div><div class="label" id="calLabel">السعرات المستهلكة</div><div class="progress"><div class="bar" id="calBar"></div></div></div>
+   <div class="stat"><div class="num" id="calLeft">2000</div><div class="label" id="leftLabel">السعرات المتبقية</div></div>
+   <div class="stat"><div class="num" id="proteinNow">0 g</div><div class="label" id="proteinLabel">البروتين</div><div class="progress"><div class="bar" id="proteinBar"></div></div></div>
+   <div class="stat"><div class="num" id="mealCount">0</div><div class="label" id="mealLabel">الوجبات المسجلة</div></div>
+  </div>
+  <p class="sub" id="dateText"></p>
+ </section>
+ <section class="card">
+  <h2 id="addTitle">إضافة وجبة</h2>
+  <form id="mealForm">
+   <div class="field"><label id="foodNameLabel" for="foodName">اسم الطعام / الوجبة</label><input id="foodName" required maxlength="70" placeholder="مثلاً: 3 بيضات مسلوقة"></div>
+   <div class="grid">
+    <div class="field"><label id="calInputLabel" for="foodCalories">السعرات (kcal)</label><input id="foodCalories" type="number" min="0" max="10000" step="1" required inputmode="numeric"></div>
+    <div class="field"><label id="proteinInputLabel" for="foodProtein">البروتين (غ)</label><input id="foodProtein" type="number" min="0" max="500" step="0.1" required inputmode="decimal"></div>
+   </div>
+   <button class="primary" type="submit" id="addBtn">إضافة إلى سجل اليوم</button>
+  </form>
+ </section>
+ <section class="card">
+  <h2 id="logTitle">سجل اليوم</h2>
+  <div id="mealList" class="empty">لا توجد وجبات مسجلة بعد.</div>
+ </section>
+ <section class="card">
+  <h2 id="goalsTitle">أهدافك اليومية</h2>
+  <div class="grid">
+   <div class="field"><label id="goalCalLabel" for="goalCalories">هدف السعرات (kcal)</label><input id="goalCalories" type="number" min="500" max="10000"></div>
+   <div class="field"><label id="goalProteinLabel" for="goalProtein">هدف البروتين (غ)</label><input id="goalProtein" type="number" min="20" max="400"></div>
+  </div>
+  <button class="secondary" id="saveGoals">حفظ الأهداف</button>
+ </section>
+ <section class="card">
+  <h2 id="backupTitle">بياناتك والنسخ الاحتياطي</h2>
+  <div class="notice" id="backupNote">تُحفظ بياناتك على هذا الجهاز. أنشئ نسخة احتياطية بانتظام، خصوصاً قبل تغيير الهاتف أو حذف بيانات المتصفح.</div>
+  <div class="field" style="margin-top:12px"><label id="passwordLabel" for="backupPassword">كلمة مرور للنسخة الاحتياطية</label><input id="backupPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div>
+  <div class="actions">
+   <button class="secondary" id="exportBtn">تصدير نسخة مشفّرة</button>
+   <button class="secondary" id="importBtn">استعادة نسخة</button>
+   <input class="hidden" type="file" id="backupFile" accept=".json,application/json">
+  </div>
+  <p class="sub" id="backupStatus" aria-live="polite"></p>
+ </section>
+ <footer>My Routine · Version 1.0 · بياناتك محفوظة محلياً على جهازك</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
